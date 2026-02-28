@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="popup-note" class="popup"></div>
+
+    <div id="auth-container" class="center-box">
+        <div id="login-box">
+            <h1>System Login</h1>
+            <input type="text" id="user-login" placeholder="Username">
+            <input type="password" id="pass-login" placeholder="Password">
+            <button onclick="handleLogin()">Login</button>
+            <p>Need an account? <span class="link" onclick="toggleAuth()">Register</span></p>
+        </div>
+
+        <div id="register-box" class="hidden">
+            <h1>Create Account</h1>
+            <input type="text" id="user-reg" placeholder="New Username">
+            <input type="password" id="pass-reg" placeholder="New Password">
+            <button onclick="handleRegister()">Register</button>
+            <p>Have an account? <span class="link" onclick="toggleAuth()">Login</span></p>
+        </div>
+    </div>
+
+    <div id="main-dashboard" class="dashboard hidden">
+        <nav class="navbar">
+            <h2>SMS Dashboard</h2>
+            <button class="btn-logout" onclick="showLogoutConfirm()">Log Out</button>
+        </nav>
+
+        <div class="content-grid">
+            <div class="form-area">
+                <h3 id="form-mode">Add Student</h3>
+                <input type="text" id="st-id" placeholder="Student ID">
+                <input type="text" id="st-name" placeholder="Full Name">
+                <input type="text" id="st-course" placeholder="Course">
+                <input type="text" id="st-year" placeholder="Year Level">
+                <input type="number" id="st-age" placeholder="Age">
+                <button id="main-action-btn" onclick="processStudent()">Save Student</button>
+                <button id="cancel-edit" class="hidden" onclick="resetForm()">Cancel</button>
+            </div>
+
+            <div class="table-area">
+                <input type="text" id="search-bar" placeholder="Search ID, Name, Year, or Course..." onkeyup="filterStudents()">
+                <div class="scroll-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Course</th>
+                                <th>Year</th>
+                                <th>Age</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="logout-modal" class="modal hidden">
+        <div class="modal-content">
+            <p>Are you sure you want to log out?</p>
+            <div class="modal-btns">
+                <button onclick="confirmLogout()">Yes</button>
+                <button onclick="hideLogoutConfirm()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+body {
+   background: linear-gradient(135deg, #19253b 0%, #0f192b 100%);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.hidden { display: none !important; }
+
+
+.center-box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 350px;
+    text-align: center;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    width: 90%;
+    max-width: 1100px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 80vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    background: #333;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+}
+
+/* UI Elements */
+input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+.btn-logout { background: #dc3545; width: auto; }
+
+/* Popups */
+.popup {
+    position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+    padding: 15px 30px; border-radius: 5px; color: white; transition: 0.5s; z-index: 9999;
+}
+.popup.show { top: 20px; }
+.success { background: #28a745; }
+.error { background: #dc3545; }
+
+/* Modal */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center;
+}
+.modal-content { background: white; padding: 25px; border-radius: 10px; text-align: center; }
